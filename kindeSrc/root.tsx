@@ -33,6 +33,13 @@ export const Root = ({
         <meta content="nopagereadaloud" name="google" />
         <title>{context.widget.content.page_title}</title>
 
+        <link
+          href="https://console.agentiscale.net/cabinet-grotesk-800.woff2"
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link href={getSVGFaviconUrl()} rel="icon" type="image/svg+xml" />
         {getKindeRequiredCSS()}
         {getKindeRequiredJS()}
