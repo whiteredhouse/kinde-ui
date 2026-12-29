@@ -254,10 +254,10 @@ const pageStyles = String.raw`
 
   @media (prefers-color-scheme: dark) {
     .as-hero {
-      --hero-top: #131712;
-      --hero-bottom: #22301a;
+      --hero-top: #151615;
+      --hero-bottom: #262c22;
       --hero-second: #c5ed93;
-      --hero-quiet: #c3cdb9;
+      --hero-quiet: #c7cac5;
     }
   }
 
