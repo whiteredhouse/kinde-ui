@@ -1,34 +1,30 @@
 import React from "react";
 
-const agents = [
-  { name: "UI Designer", runtime: "Claude Code", machine: "maya-mbp" },
-  { name: "SRE", runtime: "Codex", machine: "build-box" },
-  { name: "AppSec Engineer", runtime: "Claude Code", machine: "studio" },
+// Decorative: the headline and the agents from the agentiscale.net hero.
+const messages = [
+  { agent: "Coordinator", app: "claude", place: "on your laptop", text: "Is the rollout safe?" },
+  { agent: "Code Reviewer", app: "antigravity", place: "on build-box", text: "No blocking issues in the code." },
+  { agent: "AppSec Engineer", app: "grok", place: "on studio", text: "Found 2 vulnerable packages and patched them." },
 ];
 
-// Decorative: the private network from the agentiscale.net hero.
 export const Hero = () => (
   <aside className="as-hero" aria-hidden="true">
-    <div className="as-hero-bg">
-      <div className="as-aurora" />
-      <div className="as-floor" />
-      <div className="as-grain" />
-    </div>
     <p className="as-hero-title">
-      Team up your specialised agents <em>in one private network.</em>
+      Your agents. <span>Now a team.</span>
     </p>
-    <div className="as-boundary">
-      <span className="as-notch">Private network</span>
-      <ul className="as-tiles">
-        {agents.map((agent) => (
-          <li className="as-tile" key={agent.name}>
-            <b>{agent.name}</b>
-            <span>
-              {agent.runtime} on <code>{agent.machine}</code>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <p className="as-hero-lede">
+      Team up your specialised agents in one private network.
+    </p>
+    <ul className="as-chat">
+      {messages.map((message, index) => (
+        <li className={index ? "as-say as-answer" : "as-say"} key={message.agent}>
+          <span className={`as-app as-app-${message.app}`} />
+          <p>{message.text}</p>
+          <small>
+            {message.agent} {message.place}
+          </small>
+        </li>
+      ))}
+    </ul>
   </aside>
 );
