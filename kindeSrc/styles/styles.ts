@@ -30,6 +30,7 @@ const kindeProperties: Record<string, string> = {
   // Buttons: near-black primary (lime in dark), outlined secondary, pills, 40px tall
   "button-border-radius": "var(--as-c-button-radius)",
   "button-block-size": "var(--as-c-button-height-comfortable)",
+  "layout-auth-buttons-gap": "var(--as-space-12)",
   "button-font-size": "14px",
   "button-font-weight": "var(--as-font-weight-semibold)",
   "button-primary-background-color": "var(--as-c-button-primary-bg)",
@@ -231,6 +232,19 @@ const pageStyles = String.raw`
     transition:
       background-color var(--as-duration-120) var(--as-easing-standard),
       border-color var(--as-duration-120) var(--as-easing-standard);
+  }
+
+  /* From three providers on, Kinde puts the sign-in buttons side by side and
+     hides their labels. Keep one full-width button per row, label shown. */
+  [data-kinde-layout-auth-buttons] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-kinde-layout-auth-buttons] [data-kinde-button] [data-kinde-button-text] {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    clip-path: none;
   }
 
   /* Panel beside the form: the headline and the agents from agentiscale.net.
